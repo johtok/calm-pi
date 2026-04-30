@@ -1,6 +1,6 @@
 # calm-pi
 
-A quiet, unix-minded Pi setup. Eight packages. One concern each. Nothing ambient.
+A quiet, unix-minded Pi setup. Fourteen packages. One concern each. Nothing ambient.
 
 ---
 
@@ -20,7 +20,7 @@ This shapes six decisions that compose into a style:
 
 4. **Delegate explicitly.** pi-subagents ships eight named agents (scout, researcher, planner, worker, reviewer, oracle, context-builder, delegate). None run in the background. You name the agent and scope the task; it runs and returns.
 
-5. **Defend at the boundary.** pi-secret-guard intercepts every `git commit` and `git push`, runs 30+ regex patterns, then asks the session agent to review the diff for anything the patterns missed. Secrets that never enter git history are cheaper than secrets that do.
+5. **Defend at the boundary.** pi-secret-guard intercepts every `git commit` and `git push`, runs 30+ regex patterns, then asks the session agent to review the diff for anything the patterns missed. safe-coder intercepts dangerous commands at runtime — `rm -rf`, `sudo`, workspace escapes, and writes to `.env`. pi-lens enforces a read-before-edit guard on every write and edit: if the agent hasn't read the target lines, the write is blocked. Secrets never enter git history; boundaries never get crossed silently.
 
 6. **Plain text, no daemons.** Memory lives in markdown files in a git repo (pi-memory-md). Config lives in JSON. Skills are SKILL.md files. Nothing runs unless you ask.
 
@@ -97,10 +97,12 @@ No search backend is bundled. Add one package to `.pi/settings.json` when you ne
 | `npm:@ollama/pi-web-search` | Ollama running locally | No API key; needs local daemon |
 | `npm:@juicesharp/rpiv-web-tools` | Brave Search API key | Low-latency, cloud |
 | `npm:pi-web-access` | None | Heavier: search + repo clone + PDF + YouTube |
+| `npm:@lincoln504/pi-research` | Docker daemon running | Multi-source deep research; spawns parallel researcher agents internally |
 
-`pi-smart-fetch` (already installed) handles raw URL fetches for all three. The search packages add discovery on top.
+`pi-smart-fetch` (already installed) handles raw URL fetches for all three single-pass options.
 
----
+> **Note on `@lincoln504/pi-research`:** This is the full-featured option. It runs SearXNG in a Docker container, dispatches parallel researcher sub-agents, and displays a real-time token-cost TUI. Requires Docker. The internal multi-agent dispatch is isolated to the research tool — researchers cannot write files or run shell commands — so the safety model holds. Adds infrastructure cost.
+
 
 ## pi-dcp configuration
 
@@ -113,6 +115,19 @@ dcp.config.ts       # keepRecentCount: 12, debug: false, all five rules
 Adjust `keepRecentCount` for your project's typical session depth. Lower = smaller context; higher = more history survives pruning.
 
 ---
+
+## pi-lens usage
+
+pi-lens adds significant value but also injects diagnostics into context at turn-end (cascade analysis, duplicate detection). Recommended flags for calm sessions:
+
+```bash
+pi --no-tests --no-delta   # suppress test runner and delta mode; only new blocking issues surface
+```
+
+The read-before-edit guard is always active and blocks edits to files the agent hasn't read — leave it on.
+
+---
+
 
 ## Verification
 
@@ -148,6 +163,8 @@ git grep -n "SECRET\|API_KEY\|password" .
 
 ## Packages
 
+**Core (context hygiene):**
+
 | # | Package | Source | Concern |
 |---|---------|--------|---------|
 | 1 | `context-mode` | `npm:context-mode` | Sandboxed exec + FTS5 KB. 98% context savings. |
@@ -156,17 +173,34 @@ git grep -n "SECRET\|API_KEY\|password" .
 | 4 | `pi-subagents` | `npm:pi-subagents` | Explicit delegation. Eight named agents. No auto-spawn. |
 | 5 | `pi-smart-fetch` | `npm:pi-smart-fetch` | TLS-impersonation fetch → clean markdown. No API key. |
 | 6 | `pi-memory-md` | `npm:pi-memory-md` | Markdown memory in a git repo. Grep-able, diff-able. |
-| 7 | `pi-secret-guard` | `npm:pi-secret-guard` | Blocks commits containing secrets. Regex + LLM phase. |
-| 8 | `@sting8k/pi-vcc` | `npm:@sting8k/pi-vcc` | Algorithmic compaction. No LLM. 35–99% reduction. |
+| 7 | `@sting8k/pi-vcc` | `npm:@sting8k/pi-vcc` | Algorithmic compaction. No LLM. 35–99% reduction. |
+
+**Safety (defensive layer):**
+
+| # | Package | Source | Concern |
+|---|---------|--------|---------|
+| 8 | `pi-secret-guard` | `npm:pi-secret-guard` | Blocks commits containing secrets. Regex + LLM phase. |
+| 9 | `safe-coder` | `npm:safe-coder` | Runtime gate: dangerous commands, workspace boundary, .env protection. |
+| 10 | `pi-lens` | `npm:pi-lens` | LSP, linters, 180+ ast-grep rules, auto-format, read-before-edit guard. |
+
+**Coding quality (skills + tools):**
+
+| # | Package | Source | Concern |
+|---|---------|--------|---------|
+| 11 | `pi-ask-user` | `npm:pi-ask-user` | Decision handshake: gates high-stakes/ambiguous choices with structured UI. |
+| 12 | `pi-docparser` | `npm:pi-docparser` | On-demand: PDF, Office, spreadsheets, OCR. Output to temp file, out of context. |
+| 13 | `pi-mermaid` | `npm:pi-mermaid` | ASCII Mermaid rendering. Renders already-in-context fenced blocks. Collapsible. |
+| 14 | `@heart-of-gold/toolkit` | `npm:@heart-of-gold/toolkit` | Skills only (deep-thought + marvin): brainstorm, plan, investigate, review, architect, work, quick-review, scaffold, test-writer, redteam. |
 
 ## Explicitly not included
 
-- **Multi-agent orchestrators** (`pi-crew`, `pi-teams`, `pi-messenger-swarm`, `oh-pi-ant-colony`) — pi-subagents already handles explicit delegation.
-- **Visual decoration** (`pi-powerline-footer`, `pi-mermaid`, `amp-themes`) — context cost, no signal.
+- **Multi-agent orchestrators** (`pi-crew`, `pi-teams`, `pi-messenger-swarm`, `oh-pi-ant-colony`) — pi-subagents handles explicit delegation.
 - **Auto-injecting memory** (`@samfp/pi-memory`, `pi-hindsight`) — pi-memory-md is inspectable and explicit.
 - **Long-running side-channel UX** (`pi-btw`, `pi-interactive-shell`, `pi-studio`, `pi-ralph-*`) — violates no-ambient-daemons.
 - **Mega-bundles** (`super-pi`, `compound-engineering`, `@ifi/*`) — calm-pi *is* the bundle.
 - **Bundled web search** — opt-in; see above.
+- **`@a5c-ai/babysitter-pi`** — requires external orchestration SDK + daemon, `/yolo` unguarded mode, background state. Not calm.
+- **`@heart-of-gold/toolkit` Guide / Babel Fish / Quellis plugins** — personal data access (Gmail, RSS), API-key-gated media generation, coaching. Filtered out; only deep-thought + marvin load.
 
 ---
 

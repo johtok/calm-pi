@@ -30,8 +30,13 @@ This is a calm-pi workspace. Three rules govern everything below.
 | Codebase recon before acting | `scout` subagent |
 | Research (web / docs / specs) | `researcher` subagent |
 | Hard decision / second opinion | `oracle` subagent — challenge assumptions, no edits |
+| Ambiguous requirement / high-stakes trade-off | `ask_user` (pi-ask-user) — decision handshake |
 | Implementation from approved plan | `worker` subagent |
 | Code review | `reviewer` subagent |
+| Brainstorm / plan / investigate before coding | `/deep-thought:brainstorm`, `/deep-thought:plan`, `/deep-thought:investigate` |
+| Execute plan with safe guardrails | `/marvin:work` |
+| Quick code quality pass | `/marvin:quick-review` |
+| Parse a PDF / Office doc / spreadsheet | `document_parse` (pi-docparser) |
 | Durable fact (cross-session) | `memory_write` via pi-memory-md |
 | Session recall after compaction | `vcc_recall` |
 
@@ -63,6 +68,8 @@ This is a calm-pi workspace. Three rules govern everything below.
 
 ## Installed packages
 
+**Context hygiene:**
+
 | Package | Concern |
 |---------|---------|
 | `context-mode` | Sandbox tool output; FTS5 KB; 98% context savings |
@@ -71,15 +78,32 @@ This is a calm-pi workspace. Three rules govern everything below.
 | `pi-subagents` | Explicit delegation: scout, researcher, planner, worker, reviewer, oracle, context-builder, delegate |
 | `pi-smart-fetch` | TLS-impersonation fetch → clean markdown; registers `web_fetch` and `batch_web_fetch` |
 | `pi-memory-md` | Letta-style markdown memory in a git repo |
-| `pi-secret-guard` | Blocks commits containing secrets (regex + LLM phase) |
 | `@sting8k/pi-vcc` | Algorithmic compaction, no LLM calls, 35–99% reduction |
+
+**Safety:**
+
+| Package | Concern |
+|---------|---------|
+| `pi-secret-guard` | Blocks commits containing secrets (regex + LLM phase) |
+| `safe-coder` | Runtime gate: dangerous commands, workspace boundary, .env read/write protection |
+| `pi-lens` | LSP diagnostics, 180+ ast-grep rules, auto-format, read-before-edit guard on every write |
+
+**Coding quality:**
+
+| Package | Concern |
+|---------|---------|
+| `pi-ask-user` | Decision handshake: structured UI for ambiguous/high-stakes choices |
+| `pi-docparser` | Parse PDF/Office/spreadsheets/images via `document_parse`; output to temp files |
+| `pi-mermaid` | ASCII Mermaid rendering; collapsible; renders already-in-context fenced blocks |
+| `@heart-of-gold/toolkit` | Deep Thought + Marvin skills: brainstorm, plan, investigate, review, architect, work, quick-review, scaffold, test-writer, redteam |
 
 ## Web search (opt-in)
 
-No search backend is bundled. Add one line to `.pi/settings.json` when needed:
+No search backend is bundled. Add one to `.pi/settings.json` when needed. See README for full details.
 
-```json
-"npm:@ollama/pi-web-search"
-```
-
-Options — see README for tradeoffs.
+| Package | Requirement | Notes |
+|---------|-------------|-------|
+| `npm:@ollama/pi-web-search` | Ollama running locally | No API key |
+| `npm:@juicesharp/rpiv-web-tools` | Brave API key | Cloud, low-latency |
+| `npm:pi-web-access` | None | Search + clone + PDF + YouTube |
+| `npm:@lincoln504/pi-research` | Docker daemon | Multi-source deep research; parallel researchers |

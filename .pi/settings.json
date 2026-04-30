@@ -7,7 +7,18 @@
     "npm:pi-smart-fetch",
     "npm:pi-memory-md",
     "npm:pi-secret-guard",
-    "npm:@sting8k/pi-vcc"
+    "npm:@sting8k/pi-vcc",
+    "npm:pi-lens",
+    "npm:safe-coder",
+    "npm:pi-ask-user",
+    "npm:pi-docparser",
+    "npm:pi-mermaid",
+    {
+      "source": "npm:@heart-of-gold/toolkit",
+      "skills": ["plugins/deep-thought/**", "plugins/marvin/**"],
+      "themes": [],
+      "prompts": []
+    }
   ],
   "subagents": {
     "agentOverrides": {}
