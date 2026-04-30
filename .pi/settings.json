@@ -1,0 +1,15 @@
+{
+  "packages": [
+    "npm:context-mode",
+    "git:github.com/zenobi-us/pi-dcp",
+    "git:github.com/jonjonrankin/pi-caveman",
+    "npm:pi-subagents",
+    "npm:pi-smart-fetch",
+    "npm:pi-memory-md",
+    "npm:pi-secret-guard",
+    "npm:@sting8k/pi-vcc"
+  ],
+  "subagents": {
+    "agentOverrides": {}
+  }
+}

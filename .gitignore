@@ -1,0 +1,19 @@
+# Pi package caches (project-local installs)
+.pi/npm/
+.pi/git/
+
+# Node
+node_modules/
+
+# Pi session data (local only; sessions are per-user, not shared)
+.pi/agent/sessions/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.vscode/
+.idea/
+*.swp
+*.swo
