@@ -18,6 +18,11 @@
       "skills": ["plugins/deep-thought/**", "plugins/marvin/**"],
       "themes": [],
       "prompts": []
+    },
+    "npm:pi-skill-evolution",
+    {
+      "source": "npm:pi-superpowers-plus",
+      "extensions": ["extensions/plan-tracker.ts", "extensions/workflow-monitor.ts"]
     }
   ],
   "subagents": {

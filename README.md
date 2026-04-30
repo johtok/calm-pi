@@ -1,6 +1,6 @@
 # calm-pi
 
-A quiet, unix-minded Pi setup. Fourteen packages. One concern each. Nothing ambient.
+A quiet, unix-minded Pi setup. Sixteen packages. One concern each. Nothing ambient.
 
 ---
 
@@ -191,6 +191,8 @@ git grep -n "SECRET\|API_KEY\|password" .
 | 12 | `pi-docparser` | `npm:pi-docparser` | On-demand: PDF, Office, spreadsheets, OCR. Output to temp file, out of context. |
 | 13 | `pi-mermaid` | `npm:pi-mermaid` | ASCII Mermaid rendering. Renders already-in-context fenced blocks. Collapsible. |
 | 14 | `@heart-of-gold/toolkit` | `npm:@heart-of-gold/toolkit` | Skills only (deep-thought + marvin): brainstorm, plan, investigate, review, architect, work, quick-review, scaffold, test-writer, redteam. |
+| 15 | `pi-skill-evolution` | `npm:pi-skill-evolution` | Mines session history for repeated workflows, proposes skills, tracks skill health. Requires `pi-session-search` peer dep for pattern mining. |
+| 16 | `pi-superpowers-plus` | `npm:pi-superpowers-plus` | 12 workflow skills (brainstorm → plan → execute → verify → review → finish) + Workflow Monitor (TDD advisory, debug escalation, verification gating, branch safety) + Plan Tracker. Subagent extension excluded — pi-subagents covers that. |
 
 ## Explicitly not included
 

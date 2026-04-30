@@ -33,10 +33,12 @@ This is a calm-pi workspace. Three rules govern everything below.
 | Ambiguous requirement / high-stakes trade-off | `ask_user` (pi-ask-user) — decision handshake |
 | Implementation from approved plan | `worker` subagent |
 | Code review | `reviewer` subagent |
-| Brainstorm / plan / investigate before coding | `/deep-thought:brainstorm`, `/deep-thought:plan`, `/deep-thought:investigate` |
+| Brainstorm / plan / investigate before coding | `/deep-thought:brainstorm`, `/deep-thought:plan`, `/deep-thought:investigate` or `/skill:brainstorming` |
+| Full TDD build cycle with enforcement | `/skill:writing-plans` → `/skill:executing-plans` → `/skill:verification-before-completion` |
 | Execute plan with safe guardrails | `/marvin:work` |
 | Quick code quality pass | `/marvin:quick-review` |
 | Parse a PDF / Office doc / spreadsheet | `document_parse` (pi-docparser) |
+| Check skill health / propose new skill | `skill_dojo_health` / `skill_forge_proposals` (pi-skill-evolution) |
 | Durable fact (cross-session) | `memory_write` via pi-memory-md |
 | Session recall after compaction | `vcc_recall` |
 
@@ -96,6 +98,8 @@ This is a calm-pi workspace. Three rules govern everything below.
 | `pi-docparser` | Parse PDF/Office/spreadsheets/images via `document_parse`; output to temp files |
 | `pi-mermaid` | ASCII Mermaid rendering; collapsible; renders already-in-context fenced blocks |
 | `@heart-of-gold/toolkit` | Deep Thought + Marvin skills: brainstorm, plan, investigate, review, architect, work, quick-review, scaffold, test-writer, redteam |
+| `pi-skill-evolution` | Mines session history for repeated patterns, proposes skills, tracks skill health via `skill_dojo_health` |
+| `pi-superpowers-plus` | 12 workflow skills + Workflow Monitor (TDD advisory, debug escalation, verification gating, branch safety) + Plan Tracker |
 
 ## Web search (opt-in)
 
